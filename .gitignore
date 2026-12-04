@@ -10,3 +10,4 @@ output/
 *.pem
 *.key
 !assets/example.bmp
+!examples/handwriting-comparison.png

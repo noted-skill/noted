@@ -16,8 +16,7 @@
 
 <p align="center">
   <a href="#install">Installation</a> ·
-  <a href="#demo">Demo</a> ·
-  <a href="#examples">Examples</a>
+  <a href="https://github.com/valleysonata/noted/blob/main/examples/README.md">Examples</a>
 </p>
 
 ## Why?
