@@ -1,8 +1,15 @@
 {
-  "name": "noted",
+  "name": "@valleysonata/noted",
   "version": "0.1.0",
-  "private": true,
   "description": "Generate handwritten PDFs from a handwriting sample.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valleysonata/noted.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -14,6 +21,7 @@
     "noted": "./noted.cjs"
   },
   "files": [
-    "noted.cjs"
+    "noted.cjs",
+    "assets/logo.svg"
   ]
 }
