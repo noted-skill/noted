@@ -10,4 +10,4 @@ output/
 *.pem
 *.key
 !assets/example.bmp
-!examples/handwriting-comparison.png
+!examples/first-run-comparison.png
