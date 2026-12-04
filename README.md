@@ -10,6 +10,20 @@
 
 An agent skill for students to improve the accuracy of handwritten PDF generation using a handwriting sample, with fewer prompts.
 
+## Why?
+
+Traditional handwriting generators assemble individual characters, often making the result look like a messy font.
+
+noted generates new handwriting in the context of your original sample, preserving its natural flow, spacing, and irregularities.
+
+- More natural handwriting, not randomized fonts.
+
+- Fewer prompts and manual corrections.
+
+- High-quality vector PDF output.
+
+- No separate model, font training, or additional API key.
+
 ## Install
 
 In Codex:
