@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="noted" width="96">
+  <img src="assets/logo.svg" alt="noted" width="260">
 </p>
 
 <h1 align="center">noted</h1>

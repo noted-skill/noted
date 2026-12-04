@@ -2,33 +2,33 @@
   <rect width="1280" height="640" fill="#000000"/>
 
   <!-- logo mark -->
-  <g transform="translate(580 110) scale(0.9375)">
+  <g transform="translate(560 80) scale(1.25)">
     <rect x="1" y="1" width="126" height="126" rx="29" fill="#111114" stroke="#303038" stroke-width="2"/>
     <path d="M24 66 C34 54 44 78 54 66 C60 59 66 60 70 68 L80 82 L104 42" fill="none" stroke="#F4EFE3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- headline -->
-  <text x="640" y="366" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#FFFFFF">Text in. Handwriting out.</text>
-  <text x="640" y="420" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="27" fill="#A7A9B4">Turn notes, equations, and worked solutions into a realistic handwritten PDF.</text>
+  <text x="640" y="380" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#FFFFFF">Text in. Handwriting out.</text>
+  <text x="640" y="434" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="27" fill="#A7A9B4">Turn notes, equations, and worked solutions into a realistic handwritten PDF.</text>
 
   <!-- handwritten underline accent -->
-  <path d="M470 450 C 560 438, 720 462, 812 446" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <path d="M470 464 C 560 452, 720 476, 812 460" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
 
   <!-- chips -->
   <g font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="18" font-weight="600" fill="#D7DAE6">
-    <g transform="translate(360 496)">
+    <g transform="translate(360 512)">
       <rect width="112" height="42" rx="21" fill="#141414" stroke="#2A2A2A" stroke-width="1"/>
       <text x="56" y="27" text-anchor="middle">Codex</text>
     </g>
-    <g transform="translate(484 496)">
+    <g transform="translate(484 512)">
       <rect width="164" height="42" rx="21" fill="#141414" stroke="#2A2A2A" stroke-width="1"/>
       <text x="82" y="27" text-anchor="middle">Claude Code</text>
     </g>
-    <g transform="translate(660 496)">
+    <g transform="translate(660 512)">
       <rect width="148" height="42" rx="21" fill="#141414" stroke="#2A2A2A" stroke-width="1"/>
       <text x="74" y="27" text-anchor="middle">Node 20+</text>
     </g>
-    <g transform="translate(820 496)">
+    <g transform="translate(820 512)">
       <rect width="100" height="42" rx="21" fill="#141414" stroke="#2A2A2A" stroke-width="1"/>
       <text x="50" y="27" text-anchor="middle">PDF</text>
     </g>
