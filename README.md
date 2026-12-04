@@ -8,7 +8,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2447E8?style=for-the-badge"></a>
 </p>
 
-An agent skill to generate realistic handwritten PDFs from text, equations, or notes using a handwriting sample.
+An agent skill to improve the accuracy of handwritten PDF generation using a handwriting sample, with fewer prompts.
 
 ## Install
 
