@@ -1,0 +1,7 @@
+interface:
+  display_name: "noted"
+  short_description: "Your handwriting. Fewer prompts."
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#181818"
+  default_prompt: "Use $noted to create a handwritten PDF."
