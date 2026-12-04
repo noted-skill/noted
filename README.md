@@ -4,6 +4,10 @@
 
 <h1 align="center"><strong><ins>noted</ins></strong></h1>
 
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2447E8?style=for-the-badge"></a>
+</p>
+
 An agent skill to generate realistic handwritten PDFs from text, equations, or notes using a handwriting sample.
 
 ## Install
@@ -51,3 +55,7 @@ Codex via the skill installer, and Claude Code or any compatible agent by copyin
 
 A handwriting sample, the content you want written, and Node.js 20+ for the renderer.
 </details>
+
+## License
+
+MIT — see [LICENSE](LICENSE).
