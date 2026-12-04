@@ -22,14 +22,17 @@
 
 ## Why?
 
-Traditional handwriting generators assemble individual characters, often making the result look like a messy font.
+AI agents can already generate handwritten PDFs,
 
-noted generates new handwriting in the context of your original sample, preserving its natural flow, spacing, and irregularities.
+but achieving a realistic match often requires
 
-- More natural handwriting, not randomized fonts.
-- Fewer prompts and manual corrections.
-- High-quality vector PDF output.
-- No separate model, font training, or additional API key.
+repeated prompting and manual corrections.
+
+noted packages that refinement process into
+
+a reusable skill, producing more natural
+
+handwriting from the first attempt.
 
 ## Install
 
