@@ -6,6 +6,23 @@ const {traceRows,drawRow} = require('./trace.cjs');
 const {makePdf} = require('./pdf.cjs');
 const defaults = require('../assets/profile.json');
 
+function selectInkRows(bitmap, rowRange) {
+  if (rowRange === undefined) return bitmap;
+  if (!Array.isArray(rowRange) || rowRange.length !== 2) {
+    throw Error('rowRange must be [top, bottom) in source pixels');
+  }
+  const [top, bottom] = rowRange;
+  if (!Number.isInteger(top) || !Number.isInteger(bottom) ||
+      top < 0 || bottom > bitmap.height || bottom - top < 4) {
+    throw Error('rowRange must be [top, bottom) in source pixels');
+  }
+  return {
+    width: bitmap.width,
+    height: bottom - top,
+    ink: bitmap.ink.subarray(top * bitmap.width, bottom * bitmap.width)
+  };
+}
+
 function render(manifest, directory, date = new Date()) {
   const profile = {...defaults,...manifest.profile};
   for(const key of Object.keys(profile)){
@@ -20,9 +37,14 @@ function render(manifest, directory, date = new Date()) {
   const sheets=[[]];
   let slot=0;
   for(const [sourceIndex,source] of manifest.sources.entries()){
-    const bitmap=loadBitmap(path.resolve(directory,source.file));
-    const centers=source.centers;
-    if(!Array.isArray(centers) || !centers.length || centers.some((v,i)=>!Number.isInteger(v)||v<0||v>=bitmap.height||(i&&v<=centers[i-1]))) throw Error('Row centers must increase within the image');
+    const bitmap = selectInkRows(loadBitmap(path.resolve(directory, source.file)), source.rowRange);
+    const top = source.rowRange?.[0] ?? 0;
+    if (!Array.isArray(source.centers) || !source.centers.length ||
+        source.centers.some((v, i) => !Number.isInteger(v) || v < top ||
+          v >= top + bitmap.height || (i && v <= source.centers[i - 1]))) {
+      throw Error('Row centers must increase within the selected image rows');
+    }
+    const centers = source.centers.map(center => center - top);
     const gaps=source.gapBefore||[];
     if(!Array.isArray(gaps)||gaps.some(v=>!Number.isInteger(v)||v<0||v>=centers.length)) throw Error('Invalid gapBefore row');
     const rows=traceRows(bitmap,centers,profile.threshold);

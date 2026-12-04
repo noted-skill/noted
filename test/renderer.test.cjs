@@ -59,3 +59,11 @@ test('CLI does not overwrite an existing output',t=>{
  assert.equal(spawnSync(process.execPath,args).status,1);
  assert.deepEqual(fs.readFileSync(out),before);
 });
+test('row range traces only the selected ink at original image coordinates',()=>{
+ const renderRows=rowRange=>render({profile:{scale:0.3},sources:[{file:'example.bmp',centers:[72],rowRange}]},dir,date);
+ const selected=renderRows([42,98]);
+ assert.deepEqual(selected,renderRows([50,105]));
+ assert.notDeepEqual(selected,renderRows(undefined));
+ assert.throws(()=>renderRows([0,50]),/centers/);
+ assert.throws(()=>renderRows([50,120]),/rowRange/);
+});

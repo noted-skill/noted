@@ -23,6 +23,8 @@ From the repository root run `npm test` and `npm run demo`. Open `example.pdf` t
 }
 ```
 
+For a continuation image, set an optional `rowRange: [top, bottom]` on the source to select only the new writing. Both bounds are source pixel rows, measured from the top, with the bottom excluded. Keep a blank margin at each bound and enter `centers` in original image coordinates.
+
 The metadata object is optional and accepts string values for title and author. The renderer records its own producer and export time.
 
 The complete preset is in `assets/profile.json`. Page measurements use PDF points, measured from the top for rule positions. Adjust `scale` when source dimensions change. Raise `threshold` to restrict tracing to darker pixels. Change `penWidth` for a small stroke-weight adjustment. Keep `penVariation` below the base width. Long expressions must fit within the selected page. Files render in source order and flow across page boundaries.
