@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96" role="img" aria-label="noted">
-  <rect x="1" y="1" width="94" height="94" rx="25" fill="#FFFFFF" stroke="#E7E5DF" stroke-width="1.5"/>
-  <path d="M28 50.5 L43 65.5 L70 32.5" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 76 C41 72 55 80 68 74" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
-  <text x="118" y="68" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif" font-size="58" font-weight="700" letter-spacing="-2.5" fill="#0A0A0A">noted</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="noted logo">
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="#111114" stroke="#303038" stroke-width="2"/>
+  <path d="M24 66 C34 54 44 78 54 66 C60 59 66 60 70 68 L80 82 L104 42" fill="none" stroke="#F4EFE3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

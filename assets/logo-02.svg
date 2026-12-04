@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="noted logo, checked page">
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="29.25" fill="#F1E8D6" stroke="#E2D5BC" stroke-width="1.5"/>
+  <path d="M40 22 H82 L100 40 V96 C100 101.5 95.5 106 90 106 H40 C34.5 106 30 101.5 30 96 V32 C30 26.5 34.5 22 40 22 Z" fill="#0D0D10"/>
+  <path d="M82 22 L100 40 H82 Z" fill="#E9DFC9"/>
+  <path d="M82 22 L100 40" fill="none" stroke="#0D0D10" stroke-width="3"/>
+  <path d="M46 68 L58 80 L84 50" fill="none" stroke="#F1E8D6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
