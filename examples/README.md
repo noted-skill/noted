@@ -1,5 +1,5 @@
 # Examples
 
-![Handwriting reference and generated physics notes side by side](handwriting-comparison.png)
+![Original handwriting followed by first-run Codex output with and without noted](handwriting-comparison.png)
 
 [Back to noted](../README.md)
