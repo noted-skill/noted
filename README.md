@@ -51,27 +51,38 @@ Attach a handwriting sample and point to the content you want written:
 ## FAQ
 
 <details>
-<summary><b>Does it use a handwriting font?</b></summary>
+<summary><b>Why not just use an AI agent directly?</b></summary>
 
-No. It generates new ink that follows the shapes and rhythm of your sample, so repeated letters and words do not look stamped from a font.
+You can. noted packages the generation, refinement, and PDF rendering process into a reusable workflow, reducing the need for repeated manual prompting.
+
 </details>
 
 <details>
-<summary><b>Can it handle equations?</b></summary>
+<summary><b>How is this different from handwriting fonts?</b></summary>
 
-Yes. Equations are supported and checked during generation and export.
+Rather than assembling predefined characters, noted generates handwriting in the context of your original sample to better preserve natural variation, spacing, and writing flow.
+
 </details>
 
 <details>
-<summary><b>Which agents does it work with?</b></summary>
+<summary><b>Does it require a separate API key?</b></summary>
 
-Codex, Claude Code, and compatible agents with access to reference-based image editing.
+No. noted uses your agent's existing image generation capabilities and a local PDF renderer.
+
 </details>
 
 <details>
-<summary><b>What do I need to provide?</b></summary>
+<summary><b>Is the output always accurate?</b></summary>
 
-A handwriting sample, the content you want written, and Node.js 20+ for the renderer.
+No. Image generation can introduce text or mathematical errors. noted includes verification and correction steps to reduce these errors.
+
+</details>
+
+<details>
+<summary><b>Does it work with every agent?</b></summary>
+
+The full workflow requires an agent with reference-based image generation and local code execution.
+
 </details>
 
 ## License
