@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="noted" width="220">
+  <img src="assets/logo.svg" alt="noted" width="200">
 </p>
 
-<h1 align="center">noted</h1>
+<h1 align="center"><strong><ins>noted</ins></strong></h1>
 
 An agent skill to generate realistic handwritten PDFs from text, equations, or notes using a handwriting sample.
 
