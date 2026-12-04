@@ -22,17 +22,9 @@
 
 ## Why?
 
-AI agents can already generate handwritten PDFs,
+AI agents can already generate handwritten PDFs, but achieving a realistic match often requires repeated prompting and manual corrections.
 
-but achieving a realistic match often requires
-
-repeated prompting and manual corrections.
-
-noted packages that refinement process into
-
-a reusable skill, producing more natural
-
-handwriting from the first attempt.
+noted packages that refinement process into a reusable skill, producing more natural handwriting from the first attempt.
 
 ## Install
 
