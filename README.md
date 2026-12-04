@@ -5,7 +5,9 @@
 <h1 align="center"><strong><ins>noted</ins></strong></h1>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2447E8?style=for-the-badge"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-262626?style=flat-square" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Codex-262626?style=flat-square" alt="Codex">
+  <img src="https://img.shields.io/badge/Claude%20Code-262626?style=flat-square" alt="Claude Code">
 </p>
 
 An agent skill for students to improve the accuracy of handwritten PDF generation using a handwriting sample, with fewer prompts.
