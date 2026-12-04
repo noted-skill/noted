@@ -28,19 +28,23 @@ noted packages that refinement process into a reusable skill, producing more nat
 
 ## Install
 
-In Codex:
+**Codex skill** · Use your Codex session's reference image tools and the bundled vector PDF renderer. Run this in Codex:
 
 ```text
 $skill-installer install https://github.com/valleysonata/noted/tree/main/skills/noted
 ```
 
-For Claude Code or another compatible agent, copy the complete [`skills/noted`](skills/noted) folder into its skills directory.
+**Standalone CLI (preview)** · Requires Node.js 20+ and your own OpenAI API key. This runs from GitHub; there is no npm release yet:
 
-Handwriting generation requires an image editor that accepts references. The bundled PDF renderer uses Node.js 20+.
+```sh
+npx --package=git+https://github.com/valleysonata/noted.git -- noted --sample my-handwriting.jpg --text notes.txt
+```
+
+Set `OPENAI_API_KEY` in your terminal environment or secret manager before running. Never commit your key. The CLI sends the sample and text to OpenAI and uses separately billed API calls. It produces a single image-based page (`notes.pdf`) only if automatic text readback matches, ignoring line wrapping. Start with a short plain-text passage; this preview is not the skill's vector, multi-page workflow.
 
 ## Use
 
-Attach a handwriting sample and point to the content you want written:
+In Codex, attach a handwriting sample and point to the content you want written:
 
 > Use noted to turn the content above into a handwritten PDF in the style of this sample.
 
@@ -69,7 +73,7 @@ Rather than assembling predefined characters, noted generates handwriting in the
 <details>
 <summary><b>Does it require a separate API key?</b></summary>
 
-No. noted uses your agent's existing image generation capabilities and a local PDF renderer.
+The Codex skill uses your session’s image tools and a local PDF renderer. The standalone CLI requires your own OpenAI API key.
 
 </details>
 

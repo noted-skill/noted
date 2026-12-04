@@ -2,8 +2,18 @@
   "name": "noted",
   "version": "0.1.0",
   "private": true,
-  "description": "Trace handwritten equation pages into a continuous ruled vector PDF.",
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test", "demo": "node skills/noted/scripts/render.cjs skills/noted/assets/example.json example.pdf" },
-  "bin": { "noted": "./skills/noted/scripts/render.cjs" }
+  "description": "Generate handwritten PDFs from a handwriting sample.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node skills/noted/scripts/render.cjs skills/noted/assets/example.json example.pdf"
+  },
+  "bin": {
+    "noted": "./noted.cjs"
+  },
+  "files": [
+    "noted.cjs"
+  ]
 }
