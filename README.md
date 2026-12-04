@@ -20,30 +20,6 @@
   <a href="#examples">Examples</a>
 </p>
 
-<a id="demo"></a>
-
-<p align="center">
-  <img src="assets/demo.gif" width="850" alt="noted demo">
-</p>
-
-<p align="center">
-  From prompt to handwritten PDF.
-</p>
-
-<a id="examples"></a>
-
-<h2 align="center">Made to look handwritten.</h2>
-
-<p align="center">
-  Text, mathematical equations, and personal notes.
-</p>
-
-<p align="center">
-  <img src="assets/equations.png" width="30%">
-  <img src="assets/notes.png" width="30%">
-  <img src="assets/documents.png" width="30%">
-</p>
-
 ## Why?
 
 Traditional handwriting generators assemble individual characters, often making the result look like a messy font.
