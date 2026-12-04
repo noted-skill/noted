@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),z=re
 const {spawnSync}=require('node:child_process');
 const {render}=require('../skills/noted/scripts/render.cjs');
 const {loadBitmap}=require('../skills/noted/scripts/bitmap.cjs');
-const {traceRows}=require('../skills/noted/scripts/trace.cjs');
+const {traceRows,drawRow}=require('../skills/noted/scripts/trace.cjs');
 const dir=path.join(__dirname,'../skills/noted/assets');
 const manifest=require('../skills/noted/assets/example.json');
 const date=new Date('2020-01-02T03:04:05Z');
@@ -66,4 +66,14 @@ test('row range traces only the selected ink at original image coordinates',()=>
  assert.notDeepEqual(selected,renderRows(undefined));
  assert.throws(()=>renderRows([0,50]),/centers/);
  assert.throws(()=>renderRows([50,120]),/rowRange/);
+});
+test('preserving ink keeps a long horizontal stroke straight', () => {
+ const profile = require('../skills/noted/assets/profile.json');
+ const stroke = [[[10, 20], [90, 20], [90, 22], [10, 22]]];
+ const path = drawRow(stroke, 0, 0, 20, 40, {...profile, inkVariation: 0});
+ const y = path.split('\n').slice(1, -2).flatMap(line =>
+   line.split(' ').slice(0, -1).filter((_, index) => index % 2 === 1).map(Number));
+ assert.ok(y.length > 0);
+ assert.ok(Math.max(...y) - Math.min(...y) <= 1.22 + 0.001);
+ assert.notEqual(path, drawRow(stroke, 0, 0, 20, 40, profile));
 });

@@ -2,5 +2,5 @@
   "width": 595, "height": 838.735,
   "ruleCount": 34, "firstRule": 4.46, "ruleSpacing": 25.18,
   "ruleGray": 0.8, "ruleWidth": 0.78, "baselineOffset": 7,
-  "scale": 0.61, "threshold": 115, "penWidth": 0.13, "penVariation": 0.038
+  "scale": 0.61, "threshold": 115, "penWidth": 0.13, "penVariation": 0.038, "inkVariation": 1
 }

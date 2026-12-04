@@ -32,7 +32,7 @@ function render(manifest, directory, date = new Date()) {
     profile.width<=0 || profile.height<=0 || profile.scale<=0 || profile.ruleSpacing<=0 ||
     profile.firstRule<0 || profile.firstRule+(profile.ruleCount-1)*profile.ruleSpacing>=profile.height ||
     profile.threshold<=0 || profile.threshold>=255 || profile.ruleGray<0 || profile.ruleGray>1 ||
-    profile.ruleWidth<=0 || profile.penWidth<Math.abs(profile.penVariation)) throw Error('Invalid paper or ink geometry');
+    profile.ruleWidth<=0 || profile.inkVariation<0 || profile.inkVariation>1 || profile.penWidth<Math.abs(profile.penVariation)) throw Error('Invalid paper or ink geometry');
   if(!Array.isArray(manifest.sources) || !manifest.sources.length) throw Error('Supply at least one source');
   const sheets=[[]];
   let slot=0;

@@ -30,7 +30,8 @@ function traceRows({width:w,height,ink:gray},centers,level) {
 function drawRow(contours,k,j,baseline,dst,profile) {
  const cmds=[];
  const phase=(k+1)*11.46+j*3.72;
- const rowScale=profile.scale*(1+.035*Math.sin(phase));
+ const variation = profile.inkVariation ?? 1;
+ const rowScale = profile.scale * (1 + variation * .035 * Math.sin(phase));
  let bar=null;
  function pos(p){
   const x=p[0],y=p[1]-baseline;
@@ -43,8 +44,8 @@ function drawRow(contours,k,j,baseline,dst,profile) {
    const t=Math.max(0,Math.min(1,(x-bar.start)/3));
    inkY=(1-t)*inkY+t*(y+bar.offset-bar.bend(x));
   }
-  const pageX=(x+dx)*rowScale+2.5*Math.sin(phase);
-  const pageY=profile.height-(dst+inkY*rowScale);
+  const pageX = (x + variation * dx) * rowScale + variation * 2.5 * Math.sin(phase);
+  const pageY = profile.height - (dst + (y + variation * (inkY - y)) * rowScale);
   if(pageX<0 || pageX>profile.width || pageY<0 || pageY>profile.height){
     throw Error('Ink extends beyond the page in source '+k+', row '+j+'; adjust scale or input margins');
   }
@@ -53,7 +54,7 @@ function drawRow(contours,k,j,baseline,dst,profile) {
  for(const pts of contours){
  const xs=pts.map(p=>p[0]),left=Math.min(...xs),right=Math.max(...xs),width=right-left;
  bar=null;
- if(width>=7){
+ if(variation > 0 && width>=7){
   const slices=Array.from({length:Math.ceil(width)+1},()=>[]);
   for(const [x,y] of pts)slices[Math.round(x-left)].push(y);
   for(const start of [1,Math.max(4,Math.floor(width*.27))]){
