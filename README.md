@@ -33,13 +33,11 @@ noted packages that refinement process into a reusable skill, producing more nat
 $skill-installer install https://github.com/valleysonata/noted/tree/main/skills/noted
 ```
 
-**Standalone CLI (preview)** · Requires Node.js 20+ and your own OpenAI API key. Run it from GitHub:
+**[Standalone CLI (preview)](https://www.npmjs.com/package/@valleysonata/noted)** · Requires Node.js 20+ and your own OpenAI API key.
 
 ```sh
-npx github:valleysonata/noted --sample my-handwriting.jpg --text notes.txt
+npx @valleysonata/noted --sample my-handwriting.jpg --text notes.txt
 ```
-
-The npm package is prepared as `@valleysonata/noted` and is pending its first publish.
 
 Set `OPENAI_API_KEY` in your terminal environment or secret manager before running. Never commit your key. The CLI sends the sample and text to OpenAI and uses separately billed API calls. It produces a single image-based page (`notes.pdf`) only if automatic text readback matches, ignoring line wrapping. Start with a short plain-text passage; this preview is not the skill's vector, multi-page workflow.
 
