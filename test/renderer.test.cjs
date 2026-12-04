@@ -77,3 +77,23 @@ test('preserving ink keeps a long horizontal stroke straight', () => {
  assert.ok(Math.max(...y) - Math.min(...y) <= 1.22 + 0.001);
  assert.notEqual(path, drawRow(stroke, 0, 0, 20, 40, profile));
 });
+test('source ruling preserves each row offset without bending the ink', () => {
+ const renderRules = ruleYs => render({
+   profile: {inkVariation: 0},
+   sources: [{file: 'example.bmp', rowRange: [12, 100], centers: [30, 72], ruleYs}]
+ }, dir, date);
+ const rowStarts = pdf => {
+   const stream = pdf.indexOf('stream\n') + 7;
+   const page = z.inflateSync(pdf.subarray(stream)).toString();
+   return [...page.matchAll(/1 j 1 J [\d.]+ w\n[\d.-]+ ([\d.-]+) m/g)].map(match => Number(match[1]));
+ };
+ const original = rowStarts(renderRules([45, 88]));
+ const shifted = rowStarts(renderRules([47, 92]));
+ assert.equal(original.length, 2);
+ assert.equal(shifted.length, 2);
+ assert.ok(Math.abs(shifted[0] - original[0] - 2 * 0.61) < 0.002);
+ assert.ok(Math.abs(shifted[1] - original[1] - 4 * 0.61) < 0.002);
+ assert.throws(() => renderRules([45]), /ruleYs/);
+ assert.throws(() => renderRules([29, 88]), /ruleYs/);
+ assert.throws(() => renderRules([45, 100]), /ruleYs/);
+});

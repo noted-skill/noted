@@ -45,6 +45,12 @@ function render(manifest, directory, date = new Date()) {
       throw Error('Row centers must increase within the selected image rows');
     }
     const centers = source.centers.map(center => center - top);
+    const ruleYs = source.ruleYs;
+    if (ruleYs !== undefined && (!Array.isArray(ruleYs) || ruleYs.length !== centers.length ||
+        ruleYs.some((ruleY, i) => !Number.isInteger(ruleY) || ruleY <= source.centers[i] ||
+          ruleY >= top + bitmap.height || (i > 0 && ruleY <= ruleYs[i - 1])))) {
+      throw Error('ruleYs must give one increasing source rule below each row center');
+    }
     const gaps=source.gapBefore||[];
     if(!Array.isArray(gaps)||gaps.some(v=>!Number.isInteger(v)||v<0||v>=centers.length)) throw Error('Invalid gapBefore row');
     const rows=traceRows(bitmap,centers,profile.threshold);
@@ -52,8 +58,10 @@ function render(manifest, directory, date = new Date()) {
       if(!row.length) throw Error('No ink found in source '+sourceIndex+', row '+rowIndex);
       if(slot && gaps.includes(rowIndex)) slot++;
       if(slot>=profile.ruleCount-1){sheets.push([]);slot=0;}
-      const baseline=profile.firstRule+(slot+1)*profile.ruleSpacing-profile.baselineOffset;
-      sheets.at(-1).push(drawRow(row,sourceIndex,rowIndex,centers[rowIndex],baseline,profile));
+      const outputRule = profile.firstRule + (slot + 1) * profile.ruleSpacing;
+      const sourceAnchor = ruleYs ? ruleYs[rowIndex] - top : centers[rowIndex];
+      const outputAnchor = ruleYs ? outputRule : outputRule - profile.baselineOffset;
+      sheets.at(-1).push(drawRow(row,sourceIndex,rowIndex,sourceAnchor,outputAnchor,profile));
       slot++;
     }
   }
