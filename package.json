@@ -22,6 +22,7 @@
   },
   "files": [
     "noted.cjs",
+    "jev.cjs",
     "assets/logo.svg"
   ]
 }
