@@ -97,3 +97,10 @@ test('source ruling preserves each row offset without bending the ink', () => {
  assert.throws(() => renderRules([29, 88]), /ruleYs/);
  assert.throws(() => renderRules([45, 100]), /ruleYs/);
 });
+test('zero pen width fills contours without adding a hairline outline', () => {
+ const profile = {...require('../skills/noted/assets/profile.json'), penWidth: 0, penVariation: 0};
+ const stroke = [[[10, 20], [30, 20], [30, 22], [10, 22]]];
+ const path = drawRow(stroke, 0, 0, 20, 40, profile);
+ assert.ok(path.endsWith('\nf*'));
+ assert.doesNotMatch(path, / w\n|B\*/);
+});

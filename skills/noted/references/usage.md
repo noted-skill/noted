@@ -29,7 +29,7 @@ To keep the original vertical placement, set `ruleYs` to the pixel row of the no
 
 The metadata object is optional and accepts string values for title and author. The renderer records its own producer and export time.
 
-The complete preset is in `assets/profile.json`. Page measurements use PDF points, measured from the top for rule positions. Adjust `scale` when source dimensions change. Raise `threshold` to restrict tracing to darker pixels. Change `penWidth` for a small stroke-weight adjustment. Set `inkVariation` to `0` to preserve the shape and spacing of generated strokes. Keep `penVariation` below the base width. Long expressions must fit within the selected page. Files render in source order and flow across page boundaries.
+The complete preset is in `assets/profile.json`. Page measurements use PDF points, measured from the top for rule positions. Adjust `scale` when source dimensions change. Raise `threshold` to restrict tracing to darker pixels. Change `penWidth` for a small stroke-weight adjustment. Set both `penWidth` and `penVariation` to `0` when the traced outline already matches the reference weight. Set `inkVariation` to `0` to preserve the shape and spacing of generated strokes. Keep `penVariation` below the base width. Long expressions must fit within the selected page. Files render in source order and flow across page boundaries.
 
 ## Verify and publish
 

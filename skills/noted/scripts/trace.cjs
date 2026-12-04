@@ -73,7 +73,9 @@ function drawRow(contours,k,j,baseline,dst,profile) {
  }
  const n=pts.length,mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let a=mid(pts[n-1],pts[0]);cmds.push(pos(a)+' m');
  for(let i=0;i<n;i++){let b=pts[i],c=mid(b,pts[(i+1)%n]);const blend=(a,b)=>[.26*a[0]+.74*b[0],.26*a[1]+.74*b[1]];cmds.push(pos(blend(a,b))+' '+pos(blend(c,b))+' '+pos(c)+' c');a=c;}cmds.push('h');}
- const penWidth=profile.penWidth+profile.penVariation*Math.sin(phase);
- return '0.025 G 0.025 g 1 j 1 J '+format(penWidth)+' w\n'+cmds.join('\n')+'\nB*';
+ const penWidth = profile.penWidth + profile.penVariation * Math.sin(phase);
+ const ink = cmds.join('\n');
+ if (penWidth === 0) return '0.025 g\n' + ink + '\nf*';
+ return '0.025 G 0.025 g 1 j 1 J ' + format(penWidth) + ' w\n' + ink + '\nB*';
  }
 module.exports={traceRows,drawRow};
