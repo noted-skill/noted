@@ -18,7 +18,7 @@
     "demo": "node skills/noted/scripts/render.cjs skills/noted/assets/example.json example.pdf"
   },
   "bin": {
-    "noted": "./noted.cjs"
+    "noted": "noted.cjs"
   },
   "files": [
     "noted.cjs",

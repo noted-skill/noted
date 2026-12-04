@@ -18,9 +18,10 @@ async function setup(t) {
 
 function mock(transcription) {
   const routes = [];
-  return { routes, request: async (url, { headers, body }) => {
+  return { routes, request: async (url, { headers, body, redirect }) => {
     routes.push(url);
     assert.equal(headers.Authorization, 'Bearer fake-test-only');
+    assert.equal(redirect, 'error');
     if (url.endsWith('/images/edits')) {
       assert.ok(body.get('prompt').includes('Short synthetic note.'));
       assert.equal(body.get('image').type, 'image/jpeg');
@@ -39,6 +40,7 @@ test('CLI sends one edit and one readback, then embeds the generated JPEG', asyn
   const { request, routes } = mock('Short synthetic note. Second line.');
   await run(args, { env: { OPENAI_API_KEY: 'fake-test-only' }, request, log() {} });
   const pdf = await fs.readFile(out);
+  if (process.platform !== 'win32') assert.equal((await fs.stat(out)).mode & 0o077, 0);
   assert.match(pdf.toString('latin1'), /^%PDF-1\.4/);
   assert.ok(pdf.includes(jpeg));
   const xref = Number(/startxref\n(\d+)/.exec(pdf.toString('latin1'))[1]);

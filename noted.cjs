@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 const { parseArgs } = require('node:util');
+const { O_RDONLY, O_NONBLOCK } = require('node:fs').constants;
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
@@ -10,7 +11,8 @@ Sends the sample and notes to OpenAI; API usage is billed to your account.`;
 const maxSample = 20 * 1024 * 1024;
 
 async function readLimited(file, limit) {
-  const handle = await fs.open(file, 'r');
+  // A named pipe must reach the regular-file check without waiting for a writer.
+  const handle = await fs.open(file, O_RDONLY | (O_NONBLOCK ?? 0));
   try {
     const info = await handle.stat();
     if (!info.isFile() || info.size > limit) throw Error('Input must be a regular file no larger than ' + limit + ' bytes.');
@@ -159,7 +161,7 @@ async function run(args, { env = process.env, request = globalThis.fetch, log = 
   if (result.status !== 'completed' || normalize(readback) !== normalize(source)) {
     throw Error('The handwriting did not pass text verification. No PDF written; try a shorter passage.');
   }
-  await fs.writeFile(output, pdf, { flag: 'wx' });
+  await fs.writeFile(output, pdf, { flag: 'wx', mode: 0o600 });
   log('Saved ' + output);
 }
 
