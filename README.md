@@ -5,7 +5,7 @@
 <h1 align="center">noted</h1>
 
 <p align="center">
-  An agent skill to improve the accuracy of handwritten PDF generation using a handwriting sample, with fewer prompts.
+  More realistic handwritten PDFs, with fewer prompts.
 </p>
 
 <p align="center">
