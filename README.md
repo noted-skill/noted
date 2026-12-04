@@ -51,9 +51,11 @@ Attach a handwriting sample and point to the content you want written:
 ## FAQ
 
 <details>
-<summary><b>Why not just use an AI agent directly?</b></summary>
+<summary><b>Isn't this just a glorified prompt?</b></summary>
 
-You can. noted packages the generation, refinement, and PDF rendering process into a reusable workflow, reducing the need for repeated manual prompting.
+Partially. noted does not introduce a new handwriting model. It combines tested prompting techniques, reference handling, iterative verification, and a custom vector PDF renderer into a reusable workflow.
+
+The goal is not to achieve something an agent cannot already do, but to make the process more reliable and require less manual intervention.
 
 </details>
 
