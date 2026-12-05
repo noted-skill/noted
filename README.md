@@ -90,6 +90,5 @@ The full workflow requires an agent with reference-based image generation and lo
 
 </details>
 
-## License
 
-[MIT](LICENSE)
+License - [MIT](LICENSE)
