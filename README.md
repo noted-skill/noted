@@ -1,6 +1,8 @@
-<p align="center">
-  <img src="assets/logo.svg" alt="noted" width="105">
-</p>
+<div align="center">
+
+https://github.com/user-attachments/assets/b25b16e6-c9b8-4d70-9d81-116e431f97e4
+
+</div>
 
 <h1 align="center">noted</h1>
 
