@@ -109,6 +109,9 @@ async function run(args, { env = process.env, request = globalThis.fetch, log = 
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
+  const outDir = path.dirname(path.resolve(output));
+  const outDirStat = await fs.stat(outDir).catch(() => null);
+  if (!outDirStat?.isDirectory()) throw Error('Output directory does not exist: ' + outDir);
   const [sample, sourceFile] = await Promise.all([
     readLimited(values.sample, maxSample), readLimited(values.text, 8004),
   ]);

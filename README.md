@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/8dc7fcbf-a380-449f-bd40-8a599dd13e08
 </p>
 
 <p align="center">
-  <a href="#install">Installation</a> ·
+  <a href="#install">Installation</a> Â·
   <a href="https://github.com/valleysonata/noted/blob/main/examples/README.md">Examples</a>
 </p>
 
@@ -29,13 +29,13 @@ noted packages that refinement process into a reusable skill, producing more nat
 
 ## Install
 
-**Codex skill** · Use your Codex session's reference image tools and the bundled vector PDF renderer. Run this in Codex:
+**Codex skill** Â· Use your Codex session's reference image tools and the bundled vector PDF renderer. Run this in Codex:
 
 ```text
 $skill-installer install https://github.com/valleysonata/noted/tree/main/skills/noted
 ```
 
-**[Standalone CLI (preview)](https://www.npmjs.com/package/@valleysonata/noted)** · Requires Node.js 20+ and your own OpenAI API key.
+**[Standalone CLI (preview)](https://www.npmjs.com/package/@valleysonata/noted)** Â· Requires Node.js 20+ and your own OpenAI API key.
 
 ```sh
 npx @valleysonata/noted --sample my-handwriting.jpg --text notes.txt
@@ -74,7 +74,7 @@ Rather than assembling predefined characters, noted generates handwriting in the
 <details>
 <summary><b>Does it require a separate API key?</b></summary>
 
-The Codex skill uses your session’s image tools and a local PDF renderer. The standalone CLI requires your own OpenAI API key.
+The Codex skill uses your sessionâ€™s image tools and a local PDF renderer. The standalone CLI requires your own OpenAI API key.
 
 </details>
 
@@ -92,5 +92,8 @@ The full workflow requires an agent with reference-based image generation and lo
 
 </details>
 
+## Contributing
+
+`noted` is actively maintained. Contributions are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and PR guidelines. If you want a place to start, check the [open issues](https://github.com/valleysonata/noted/issues), especially [`good first issue`](https://github.com/valleysonata/noted/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 License - [MIT](LICENSE)
