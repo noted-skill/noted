@@ -90,6 +90,10 @@ The full workflow requires an agent with reference-based image generation and lo
 
 </details>
 
+## Contributing
+
+`noted` is actively maintained. Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and PR guidelines. If you want a place to start, check the [open issues](https://github.com/valleysonata/noted/issues), especially [`good first issue`](https://github.com/valleysonata/noted/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## License
 
 [MIT](LICENSE)
